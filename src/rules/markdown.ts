@@ -1,19 +1,12 @@
 import type { PluginRules } from '#types/eslintRules.d.ts';
 import type { DeepNonNullable } from '#types/helpers.d.ts';
 import type { Options } from '#types/index.d.ts';
+import type { MarkdownUnicornRules } from '#types/options/markdown.d.ts';
 
 import { defaultOptions } from '#helpers/options/defaultOptions.ts';
 import { isEnabled } from '#utils/isEnabled.ts';
 
 function getMarkdownRules(options: DeepNonNullable<Options>) {
-  type UnicornRules = Pick<
-    PluginRules<'unicorn'>,
-    | 'unicorn/no-javascript-url'
-    | 'unicorn/no-empty-link-text'
-    | 'unicorn/relative-url-style'
-    | 'unicorn/no-missing-local-resource'
-  >;
-
   const { unicorn, markdown } = options.configs;
   const {
     language,
@@ -68,7 +61,7 @@ function getMarkdownRules(options: DeepNonNullable<Options>) {
     'unicorn/no-empty-link-text': 'error',
     'unicorn/no-missing-local-resource': 'error',
     'unicorn/relative-url-style': 'warn',
-  } satisfies UnicornRules;
+  } satisfies MarkdownUnicornRules;
 
   if (isEnabled(unicorn)) {
     Object.assign(markdownRules, unicornRules);

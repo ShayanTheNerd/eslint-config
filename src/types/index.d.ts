@@ -1,6 +1,8 @@
 import type { Linter } from 'eslint';
 import type { PluginRules, RuleOptions, JavascriptRules } from '#types/eslintRules.d.ts';
 import type { BaselineOptions } from '#types/options/baseline.d.ts';
+import type { CssOptions } from '#types/options/css.d.ts';
+import type { HtmlOptions } from '#types/options/html.d.ts';
 import type { MarkdownOptions } from '#types/options/markdown.d.ts';
 import type { NuxtOptions } from '#types/options/nuxt.d.ts';
 import type { ReactOptions } from '#types/options/react.d.ts';
@@ -310,34 +312,14 @@ interface Options {
      *
      * @default false
      */
-    css?: boolean | ConfigWithOverrides<PluginRules<'css'>> & {
-      /**
-       * Allowed, unknown (non-standard) pseudo-selectors.
-       *
-       * New items extend the defaults instead of overriding them.
-       *
-       * @default []
-       *
-       * @see [cssicorn/no-unknown-pseudo-selectors: `allow` option](https://github.com/sindresorhus/eslint-cssicorn/blob/main/docs/rules/no-unknown-pseudo-selectors.md#allow)
-       */
-      allowedUnknownPseudoSelectors?: RuleOptions<'cssicorn/no-unknown-pseudo-selectors'>['allow'],
-    },
+    css?: boolean | CssOptions,
 
     /**
      * Use [@html-eslint/eslint-plugin](https://html-eslint.org) and [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn)'s HTML rules to enforce SEO and accessibility best practices, as well as some stylistic rules.
      *
      * @default false
      */
-    html?: boolean | (ConfigWithOverrides<PluginRules<'@html-eslint'>> & {
-      /**
-       * Enforce consistent naming convention for `id` attribute values.
-       *
-       * @default 'snake_case'
-       *
-       * @see [@html-eslint/id-naming-convention](https://html-eslint.org/docs/rules/id-naming-convention)
-       */
-      idNamingConvention?: Exclude<RuleOptions<'@html-eslint/id-naming-convention'>, 'regex'>,
-    }),
+    html?: boolean | HtmlOptions,
 
     /**
      * Use [eslint-plugin-import-x](https://github.com/un-ts/eslint-plugin-import-x) to organize imports and exports, and detect related issues.

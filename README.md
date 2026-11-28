@@ -93,7 +93,7 @@ After installation:
 - Use `pnpm run lint:fix` to lint and fix files.
 - Use `pnpm run lint:inspect` to see a visual breakdown of your configuration.
 - See [IDE Support](#ide-support) for editor integration.
-- See [Customization](#customization) for advanced configuration.
+- See [Customization](#customization) for advanced configuration and [Rule Overrides](#rule-overrides) for changing individual rule settings.
 - See [Formatting](#formatting) for formatting options and Prettier integration.
 
 ## Customization
@@ -154,7 +154,8 @@ export default defineConfig(
 );
 ```
 
-Every built-in configuration accepts an `overrides` option. These values are merged into the generated configuration and take precedence over the defaults.
+### Rule Overrides
+Every configuration accepts an `overrides` option. These values are merged into the generated configuration and take precedence over the defaults.
 ```ts
 import type { ESLint, Linter } from 'eslint';
 
@@ -168,6 +169,31 @@ interface Overrides {
   rules?: ConfigRules, // The available rules in the current configuration object
 }
 ```
+
+Use the rule ID shown in an ESLint error/warning message and set its severity under the configuration that owns that rule. Values use standard ESLint syntax (`'off'`, `'warn'`, `'error'`, or a rule-options array).
+
+```js
+configs: {
+  javascript: {
+    overrides: {
+      rules: {
+        'max-depth': 'off'
+      },
+    },
+  },
+  importX: {
+    overrides: {
+      rules: {
+        'import-x/no-extraneous-dependencies': 'warn'
+      },
+    },
+  },
+},
+```
+
+Most rules follow the `configs.<config-name>.overrides.rules['<plugin-name>/<rule-name>']` pattern, but not all. Core rules such as `max-depth` belong to `javascript`, `n/*` belongs to `node`, `link-checker/*` belongs to `nuxt`, `jsx-a11y-x/*` belongs to `react`, `vuejs-accessibility/*` belongs to `vue`, testing rules are nested under `test` (e.g., `configs.test.vitest.overrides.rules`), and a few Unicorn rules, such as `unicorn/relative-url-style`, can be configured separately for HTML and Markdown under `html` and `markdown`, respectively.
+
+Set `configs.baseline.baseline` once to choose the Baseline level used across JavaScript, CSS, HTML, and React. Configure exceptions by language: `configs.baseline.javascriptFeatures` for JavaScript and `configs.css.baselineFeatures` for CSS. To change a rule’s severity, use `overrides.rules` under the config that enables it: `baseline`, `css`, `html`, or `react`.
 
 ## Automatic Dependency Detection
 [local-pkg][local-pkg] is used to detect installed dependencies and automatically enable the relevant integrations. Package managers that hoist transitive dependencies (such as NPM and Bun) may sometimes cause an integration to get enabled unexpectedly. This is because **_local-pkg_ scans _node_modules_ instead of _package.json_.**
@@ -294,7 +320,7 @@ You can also add the following to your _.vscode/settings.json_:
     "vue"
   ],
 
-  /* If the Stylistic integration is enabled, use these settings to silently auto-fix the corresponding rules. */
+  /* If the Stylistic integration is enabled, use these settings to silently auto-fix the corresponding rules in the editor. */
   "eslint.rules.customizations": [
     { "rule": "*styl*", "severity": "off", "fixable": true },
     { "rule": "*sort*", "severity": "off", "fixable": true },
@@ -311,6 +337,7 @@ You can also add the following to your _.vscode/settings.json_:
   ]
 }
 ```
+For per-rule changes, see [Rule Overrides](#rule-overrides).
 
 ## Formatting
 This configuration uses [ESLint Stylistic][plugin-stylistic] to format:
@@ -427,6 +454,7 @@ For file types that ESLint Stylistic does not handle—such as CSS, JSON, YAML, 
        },
      });
      ```
+     For per-rule changes, see [Rule Overrides](#rule-overrides).
 
   2. Add the following settings to _.vscode/settings.json_:
      ```json title=".vscode/settings.json"
@@ -540,7 +568,15 @@ For file types that ESLint Stylistic does not handle—such as CSS, JSON, YAML, 
       },
       baseline?: boolean | {
         baseline?: number | 'newly' | 'widely',
-        css?: {
+        javascriptFeatures?: {
+          ignoredFeatures?: string[],
+          ignoredNodeTypes?: string[],
+        },
+        overrides?: Overrides,
+      },
+      css?: boolean | {
+        allowedUnknownPseudoSelectors?: string[],
+        baselineFeatures?: {
           allowedAtRules?: AllowedAtRules,
           allowedFunctions?: AllowedFunctions,
           allowedMediaConditions?: AllowedMediaConditions,
@@ -549,14 +585,6 @@ For file types that ESLint Stylistic does not handle—such as CSS, JSON, YAML, 
           allowedSelectors?: AllowedSelectors,
           allowedUnits?: AllowedUnits,
         },
-        javascript?: {
-          ignoredFeatures?: string[],
-          ignoredNodeTypes?: string[],
-        },
-        overrides?: Overrides,
-      },
-      css?: boolean | {
-        allowedUnknownPseudoSelectors?: string[],
         overrides?: Overrides,
       },
       html?: boolean | {

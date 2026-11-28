@@ -9,7 +9,7 @@ function getBaselineRules(options: DeepNonNullable<Options>) {
   const baselineOption = options.configs.baseline;
   const {
     baseline,
-    javascript: {
+    javascriptFeatures: {
       ignoredFeatures: userIgnoredFeatures,
       ignoredNodeTypes: userIgnoredNodeTypes,
     },

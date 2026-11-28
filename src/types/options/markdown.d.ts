@@ -1,7 +1,14 @@
 import type { PluginRules, RuleOptions } from '#types/eslintRules.d.ts';
 import type { ConfigWithOverrides } from '#types/index.d.ts';
 
-type ConfigRules = PluginRules<'markdown'>;
+type MarkdownUnicornRules = Pick<
+  PluginRules<'unicorn'>,
+  | 'unicorn/no-javascript-url'
+  | 'unicorn/no-empty-link-text'
+  | 'unicorn/relative-url-style'
+  | 'unicorn/no-missing-local-resource'
+>;
+type ConfigRules = MarkdownUnicornRules & PluginRules<'markdown'>;
 
 interface MarkdownOptions extends ConfigWithOverrides<ConfigRules> {
   /**
@@ -41,4 +48,4 @@ interface MarkdownOptions extends ConfigWithOverrides<ConfigRules> {
   language?: 'gfm' | 'commonmark',
 }
 
-export type { MarkdownOptions };
+export type { MarkdownOptions, MarkdownUnicornRules };

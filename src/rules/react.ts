@@ -1,6 +1,7 @@
 import type { PluginRules } from '#types/eslintRules.d.ts';
 import type { DeepNonNullable } from '#types/helpers.d.ts';
 import type { Options } from '#types/index.d.ts';
+import type { HtmlSpecificRules } from '#types/options/html.d.ts';
 
 import { defaultOptions } from '#helpers/options/defaultOptions.ts';
 import { isEnabled } from '#utils/isEnabled.ts';
@@ -12,9 +13,7 @@ function getReactRules(options: DeepNonNullable<Options>) {
   type ReactRuleNames = keyof PluginRules<'@eslint-react'>;
   type ReactRuleNamesNotPrefixedWithX = Exclude<ReactRuleNames, `@eslint-react/x-${string}`>;
   type ReactRulesNotPrefixedWithX = Pick<PluginRules<'@eslint-react'>, ReactRuleNamesNotPrefixedWithX>;
-  type HtmlAndReactRuleNames = keyof PluginRules<'@html-eslint'>;
-  type HtmlReactRuleNames = Extract<HtmlAndReactRuleNames, `@html-eslint/react/${string}`>;
-  type HtmlReactRules = Pick<PluginRules<'@html-eslint'>, HtmlReactRuleNames>;
+  type HtmlReactRules = Omit<PluginRules<'@html-eslint'>, keyof HtmlSpecificRules>;
   type ReactAndHtmlReactRules =
     & HtmlReactRules
     & ReactRulesNotPrefixedWithX

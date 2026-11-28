@@ -73,9 +73,9 @@
   "vsicons.associations.files": [
     { "extensions": ["astro.ts"], "icon": "astro", "filename": true },
     { "extensions": ["baseline.ts", "baseline.d.ts"], "icon": "todo", "filename": true },
-    { "extensions": ["css.ts"], "icon": "css", "filename": true },
+    { "extensions": ["css.ts", "css.d.ts"], "icon": "css", "filename": true },
     { "extensions": ["cypress.ts"], "icon": "cypress", "filename": true },
-    { "extensions": ["html.ts"], "icon": "html", "filename": true },
+    { "extensions": ["html.ts", "html.d.ts"], "icon": "html", "filename": true },
     { "extensions": ["importX.ts"], "icon": "package", "filename": true },
     { "extensions": ["javascript.ts"], "icon": "js", "filename": true },
     { "extensions": ["markdown.ts", "markdown.d.ts"], "icon": "markdown", "filename": true },

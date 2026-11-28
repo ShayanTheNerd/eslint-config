@@ -1,7 +1,10 @@
 import type { PluginRules, RuleOptions } from '#types/eslintRules.d.ts';
 import type { ConfigWithOverrides } from '#types/index.d.ts';
 
-type ConfigRules = PluginRules<'@eslint-react'>;
+type HtmlAndReactRuleNames = keyof PluginRules<'@html-eslint'>;
+type HtmlReactRuleNames = Extract<HtmlAndReactRuleNames, `@html-eslint/react/${string}`>;
+type HtmlReactRules = Pick<PluginRules<'@html-eslint'>, HtmlReactRuleNames>;
+type ConfigRules = HtmlReactRules & PluginRules<'jsx-a11y-x'> & PluginRules<'@eslint-react'>;
 
 interface ReactOptions extends ConfigWithOverrides<ConfigRules> {
   /**

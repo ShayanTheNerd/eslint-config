@@ -54,16 +54,16 @@ function getCssRules(options: DeepNonNullable<Options>) {
   const { css, tailwind, baseline } = options.configs;
   const {
     allowedUnknownPseudoSelectors: userAllowedUnknownPseudoSelectors,
+    baselineFeatures: {
+      allowedAtRules: userAllowedAtRules,
+      allowedFunctions: userAllowedFunctions,
+      allowedMediaConditions: userAllowedMediaConditions,
+      allowedProperties: userAllowedProperties,
+      allowedPropertyValues: userAllowedPropertyValues,
+      allowedSelectors: userAllowedSelectors,
+      allowedUnits: userAllowedUnits,
+    },
   } = isEnabled(css) ? css : defaultOptions.configs.css;
-  const {
-    allowedAtRules: userAllowedAtRules,
-    allowedFunctions: userAllowedFunctions,
-    allowedMediaConditions: userAllowedMediaConditions,
-    allowedProperties: userAllowedProperties,
-    allowedPropertyValues: userAllowedPropertyValues,
-    allowedSelectors: userAllowedSelectors,
-    allowedUnits: userAllowedUnits,
-  } = isEnabled(baseline) ? baseline.css : defaultOptions.configs.baseline.css;
 
   const rules = {
     /* CSS */

@@ -43,7 +43,15 @@ const defaultOptions = {
     },
     baseline: {
       baseline: 'widely',
-      css: {
+      javascriptFeatures: {
+        ignoredFeatures: [],
+        ignoredNodeTypes: [],
+      },
+      overrides: {},
+    },
+    css: {
+      allowedUnknownPseudoSelectors: [],
+      baselineFeatures: {
         allowedAtRules: [],
         allowedFunctions: [],
         allowedMediaConditions: [],
@@ -52,14 +60,6 @@ const defaultOptions = {
         allowedSelectors: [],
         allowedUnits: [],
       },
-      javascript: {
-        ignoredFeatures: [],
-        ignoredNodeTypes: [],
-      },
-      overrides: {},
-    },
-    css: {
-      allowedUnknownPseudoSelectors: [],
       overrides: {},
     },
     html: {
