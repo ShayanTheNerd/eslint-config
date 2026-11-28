@@ -166,7 +166,7 @@ function getVueRules(options: DeepNonNullable<Options>) {
     'vue/html-indent': isEnabled(stylistic) ? ['warn', indent] : 'off',
     'vue/html-quotes': isEnabled(stylistic) ? 'warn' : 'off',
     'vue/html-self-closing': isEnabled(stylistic) ? [
-      'error',
+      'warn',
       {
         html: {
           normal: 'never',
