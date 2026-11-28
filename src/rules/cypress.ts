@@ -9,6 +9,7 @@ const cypressRules = {
   'cypress/no-debug': 'error',
   'cypress/no-force': 'error',
   'cypress/no-pause': 'error',
+  'cypress/no-unnecessary-assertions': 'error',
   'cypress/no-unnecessary-waiting': 'error',
   'cypress/unsafe-to-chain-command': 'error',
 } satisfies PluginRules<'cypress'>;
