@@ -319,6 +319,7 @@ function getVueRules(options: DeepNonNullable<Options>) {
     'vue/next-tick-style': 'warn',
     'vue/no-content-outside-block': 'error',
     'vue/no-define-model-default': 'warn',
+    'vue/no-deprecated-html-elements': 'error',
     'vue/no-duplicate-attr-inheritance': 'error',
     'vue/no-duplicate-class-names': 'warn',
     'vue/no-empty-component-block': 'error',
