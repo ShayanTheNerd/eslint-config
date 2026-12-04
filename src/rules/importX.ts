@@ -40,7 +40,7 @@ function getImportXRules(options: DeepNonNullable<Options>) {
     'import-x/no-absolute-path': 'warn',
     'import-x/no-cycle': ['error', { maxDepth: 1, ignoreExternal: true }],
     'import-x/no-self-import': 'error',
-    'import-x/no-unresolved': isTypescriptEnabled ? 'off' : 'error',
+    'import-x/no-unresolved': isTypescriptEnabled ? 'off' : ['error', { includeTypes: true }],
     'import-x/no-useless-path-segments': 'error',
 
     /* Style Guide */
@@ -48,7 +48,10 @@ function getImportXRules(options: DeepNonNullable<Options>) {
     'import-x/exports-last': 'warn',
     'import-x/first': ['warn', 'disable-absolute-first'],
     'import-x/group-exports': 'warn',
-    'import-x/no-duplicates': ['error', { considerQueryString: true }],
+    'import-x/no-duplicates': ['error', {
+      considerReexports: true,
+      considerQueryString: true,
+    }],
     'import-x/no-named-default': 'error',
   } satisfies PluginRules<'import-x'>;
 
