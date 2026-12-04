@@ -3,6 +3,7 @@ description: 'Set up the environment and install the dependencies'
 
 inputs:
   node-registry-url:
+    description: 'The registry URL for Node.js packages.'
     required: false
     default: ''
 
@@ -13,10 +14,10 @@ runs:
       uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
     - name: Install Node.js
-      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         cache: pnpm
-        node-version: node
+        node-version: lts/*
         registry-url: ${{ inputs.node-registry-url }}
 
     - name: Install the dependencies
