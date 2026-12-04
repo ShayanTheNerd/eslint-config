@@ -11,7 +11,6 @@ function getStorybookRules(options: DeepNonNullable<Options>) {
     'storybook/csf-component': 'error',
     'storybook/default-exports': 'error',
     'storybook/hierarchy-separator': 'error',
-    'storybook/meta-inline-properties': 'warn',
     'storybook/meta-satisfies-type': 'warn',
     'storybook/no-redundant-story-name': 'warn',
     'storybook/no-renderer-packages': 'error',
