@@ -10,10 +10,12 @@ function getImportXRules(options: DeepNonNullable<Options>) {
   const {
     packageDir,
     configs: {
+      next,
       unicorn,
       typescript,
     },
   } = options;
+  const isNextEnabled = isEnabled(next);
   const isTypescriptEnabled = isEnabled(typescript);
 
   const importXRules = {
@@ -45,9 +47,9 @@ function getImportXRules(options: DeepNonNullable<Options>) {
 
     /* Style Guide */
     'import-x/consistent-type-specifier-style': 'warn',
-    'import-x/exports-last': 'warn',
+    'import-x/exports-last': isNextEnabled ? 'off' : 'warn',
     'import-x/first': ['warn', 'disable-absolute-first'],
-    'import-x/group-exports': 'warn',
+    'import-x/group-exports': isNextEnabled ? 'off' : 'warn',
     'import-x/no-duplicates': ['error', {
       considerReexports: true,
       considerQueryString: true,
