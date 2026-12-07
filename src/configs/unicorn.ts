@@ -15,7 +15,7 @@ function getUnicornConfig(options: DeepNonNullable<Options>): Linter.Config {
   const { vue, astro, unicorn } = options.configs;
   const { overrides } = isEnabled(unicorn) ? unicorn : defaultOptions.configs.unicorn;
 
-  const astroConfig = {
+  const unicornConfig = {
     name: 'shayanthenerd/unicorn',
     files: [
       globs.src,
@@ -29,7 +29,7 @@ function getUnicornConfig(options: DeepNonNullable<Options>): Linter.Config {
     rules: getUnicornRules(options),
   } satisfies Linter.Config;
 
-  return mergeConfigs(astroConfig, overrides);
+  return mergeConfigs(unicornConfig, overrides);
 }
 
 export { getUnicornConfig };
