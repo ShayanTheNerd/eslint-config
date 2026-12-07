@@ -2,15 +2,18 @@ import type { ESLint, Linter } from 'eslint';
 import type { DeepNonNullable } from '#types/helpers.d.ts';
 import type { Options } from '#types/index.d.ts';
 
+import { mergeConfigs } from 'eslint-flat-config-utils';
 import eslintPluginBaselineJs from 'eslint-plugin-baseline-js';
 
 import { globs } from '#helpers/globs.ts';
+import { defaultOptions } from '#helpers/options/defaultOptions.ts';
 import { getBaselineRules } from '#rules/baseline.ts';
 import { isEnabled } from '#utils/isEnabled.ts';
 import { isTruthy } from '#utils/isTruthy.ts';
 
-function getBaselineConfig(options: DeepNonNullable<Options>) {
-  const { vue, astro } = options.configs;
+function getBaselineConfig(options: DeepNonNullable<Options>): Linter.Config {
+  const { vue, astro, baseline } = options.configs;
+  const { overrides } = isEnabled(baseline) ? baseline : defaultOptions.configs.baseline;
 
   const baselineConfig = {
     name: 'shayanthenerd/baseline',
@@ -28,7 +31,7 @@ function getBaselineConfig(options: DeepNonNullable<Options>) {
     rules: getBaselineRules(options),
   } satisfies Linter.Config;
 
-  return baselineConfig;
+  return mergeConfigs(baselineConfig, overrides);
 }
 
 export { getBaselineConfig };
