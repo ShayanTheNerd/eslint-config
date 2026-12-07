@@ -12,3 +12,9 @@ allowBuilds:
   esbuild: true
   simple-git-hooks: true
   unrs-resolver: true
+
+permissions:
+  nuxt-link-checker:
+    skills: false
+  tsdown:
+    skills: false
