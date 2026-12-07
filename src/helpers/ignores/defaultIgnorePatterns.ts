@@ -1,4 +1,23 @@
 const defaultIgnorePatterns = [
+  /* AI agents */
+  '**/.grok/**',
+  '**/.codex/**',
+  '**/.agents/**',
+  '**/.claude/**',
+  '**/.gemini/**',
+  '**/.opencode/**',
+  '**/.github/agents/**',
+  '**/.github/skills/**',
+  '**/.github/prompts/**',
+  '**/.github/instructions/**',
+  '**/.github/copilot-instructions.md',
+  '**/REPORT.md',
+  '**/PLAN.md',
+  '**/AGENTS.md',
+  '**/CLAUDE.md',
+  '**/GEMINI.md',
+  '**/OPENCODE.md',
+
   /* Dependencies */
   '**/jspm_packages',
   '**/pnpm-lock.yaml',
@@ -23,6 +42,11 @@ const defaultIgnorePatterns = [
   '**/*.min.*',
   '**/.serverless',
   '**/.eslint-config-inspector',
+
+  /* Test artifacts */
+  '**/test-results',
+  '**/playwright-report',
+  '**/storybook-static',
 
   /* Cache */
   '**/tmp',
